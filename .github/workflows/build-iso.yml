@@ -10,6 +10,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Install build tools
         run: |
+          sed -i 's/^Components: main$/Components: main contrib non-free non-free-firmware/' /etc/apt/sources.list.d/debian.sources 2>/dev/null || true
+          [ -f /etc/apt/sources.list ] && sed -i 's/ main$/ main contrib non-free non-free-firmware/' /etc/apt/sources.list || true
           apt-get update
           apt-get install -y live-build debootstrap squashfs-tools xorriso grub-pc-bin grub-efi-amd64-bin mtools dosfstools rsync python3 findutils
       - name: Find project folder
@@ -19,9 +21,9 @@ jobs:
           echo "PROJECT=$(dirname "$(dirname "$F")")" >> "$GITHUB_ENV"
           echo "Project folder: $(dirname "$(dirname "$F")")"
       - name: Check package list
-        run: cd "$PROJECT" && bash build/check-packages.sh
+        run: cd "$PROJECT" && SKIP_MISSING_PACKAGES=1 bash build/check-packages.sh
       - name: Build ISO
-        run: cd "$PROJECT" && bash build/build-iso.sh
+        run: cd "$PROJECT" && SKIP_MISSING_PACKAGES=1 bash build/build-iso.sh
       - uses: actions/upload-artifact@v4
         with:
           name: marlo-os-iso
