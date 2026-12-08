@@ -11,12 +11,18 @@ jobs:
       - name: Install build tools
         run: |
           apt-get update
-          apt-get install -y live-build debootstrap squashfs-tools xorriso grub-pc-bin grub-efi-amd64-bin mtools dosfstools rsync python3
+          apt-get install -y live-build debootstrap squashfs-tools xorriso grub-pc-bin grub-efi-amd64-bin mtools dosfstools rsync python3 findutils
+      - name: Find project folder
+        run: |
+          F=$(find . -name build-iso.sh | head -n1)
+          if [ -z "$F" ]; then echo "build-iso.sh not found. Files in repo:"; ls -R | head -60; exit 1; fi
+          echo "PROJECT=$(dirname "$(dirname "$F")")" >> "$GITHUB_ENV"
+          echo "Project folder: $(dirname "$(dirname "$F")")"
       - name: Check package list
-        run: ./build/check-packages.sh
+        run: cd "$PROJECT" && bash build/check-packages.sh
       - name: Build ISO
-        run: ./build/build-iso.sh
+        run: cd "$PROJECT" && bash build/build-iso.sh
       - uses: actions/upload-artifact@v4
         with:
           name: marlo-os-iso
-          path: dist/*
+          path: ${{ env.PROJECT }}/dist/*
