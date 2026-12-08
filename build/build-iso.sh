@@ -28,6 +28,12 @@ lb config \
   --memtest none
 
 grep -v '^#' "$HERE/build/marlo.list.chroot" > config/package-lists/marlo.list.chroot
+if [[ "${SKIP_MISSING_PACKAGES:-0}" == "1" ]]; then
+  CORE=" kde-plasma-desktop plasma-workspace kwin-x11 sddm network-manager live-boot live-config calamares calamares-settings-debian "
+  while read -r pkg; do
+    if apt-cache show "$pkg" >/dev/null 2>&1 || [[ "$CORE" == *" $pkg "* ]]; then echo "$pkg"; else echo "WARNING: skipping unavailable package $pkg" >&2; fi
+  done < config/package-lists/marlo.list.chroot > config/package-lists/marlo.filtered && mv config/package-lists/marlo.filtered config/package-lists/marlo.list.chroot
+fi
 if [[ "$ARCH" == i386 ]]; then sed -i '/amd64/d;/shim-signed/d' config/package-lists/marlo.list.chroot; echo grub-pc >> config/package-lists/marlo.list.chroot; fi
 
 mkdir -p config/includes.chroot/opt
@@ -39,7 +45,7 @@ mkdir -p config/hooks/live
 cat > config/hooks/live/0100-marlo.hook.chroot <<'HOOK'
 #!/bin/bash
 set -e
-/opt/marlo-os/install.sh
+bash /opt/marlo-os/install.sh
 chmod +x /etc/skel/Desktop/*.desktop /usr/lib/marlo/live-setup.sh
 systemctl enable marlo-live.service
 systemctl enable sddm.service || true
