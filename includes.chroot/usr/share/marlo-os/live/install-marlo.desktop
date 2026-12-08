@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Install MARLO OS
+Comment=Install MARLO OS to this computer (asks before changing any disk)
+Exec=sudo -E calamares
+Icon=system-software-install
+Terminal=false
+Categories=System;

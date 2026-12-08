@@ -1,0 +1,32 @@
+---
+componentName: marlo
+
+welcomeStyleCalamares: true
+welcomeExpandingLogo: true
+
+strings:
+    productName: MARLO OS
+    shortProductName: MARLO
+    version: 0.2
+    shortVersion: 0.2
+    versionedName: MARLO OS 0.2
+    shortVersionedName: MARLO 0.2
+    bootloaderEntryName: MARLO OS
+    productUrl: https://marlo-os.example
+    supportUrl: https://marlo-os.example/support
+    knownIssuesUrl: https://marlo-os.example/issues
+    releaseNotesUrl: https://marlo-os.example/release-notes
+
+images:
+    productLogo: "logo.png"
+    productIcon: "logo.png"
+    productWelcome: "welcome.png"
+
+style:
+    SidebarBackground: "#0b1d33"
+    SidebarText: "#ffffff"
+    SidebarTextSelect: "#7fc4ff"
+    SidebarTextHighlight: "#1c4f8a"
+
+slideshow: "show.qml"
+slideshowAPI: 2
