@@ -1,0 +1,22 @@
+name: Build MARLO OS ISO
+on: [workflow_dispatch, push]
+jobs:
+  iso:
+    runs-on: ubuntu-latest
+    container:
+      image: debian:bookworm
+      options: --privileged
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install build tools
+        run: |
+          apt-get update
+          apt-get install -y live-build debootstrap squashfs-tools xorriso grub-pc-bin grub-efi-amd64-bin mtools dosfstools rsync python3
+      - name: Check package list
+        run: ./build/check-packages.sh
+      - name: Build ISO
+        run: ./build/build-iso.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: marlo-os-iso
+          path: dist/*
