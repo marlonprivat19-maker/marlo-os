@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36">
+<defs>
+<linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16314f" stop-opacity=".62"/><stop offset="1" stop-color="#0a1626" stop-opacity=".80"/></linearGradient>
+<linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".30"/><stop offset="1" stop-color="#ffffff" stop-opacity=".03"/></linearGradient>
+</defs>
+<rect x=".5" y=".5" width="35" height="35" rx="0" fill="url(#body)" stroke="#ffffff" stroke-opacity=".38"/>
+<rect x="1" y="1" width="34" height="16" rx="0" fill="url(#gloss)"/>
+<rect id="topleft" x="0" y="0" width="12" height="12" fill="none"/><rect id="top" x="12" y="0" width="12" height="12" fill="none"/><rect id="topright" x="24" y="0" width="12" height="12" fill="none"/><rect id="left" x="0" y="12" width="12" height="12" fill="none"/><rect id="center" x="12" y="12" width="12" height="12" fill="none"/><rect id="right" x="24" y="12" width="12" height="12" fill="none"/><rect id="bottomleft" x="0" y="24" width="12" height="12" fill="none"/><rect id="bottom" x="12" y="24" width="12" height="12" fill="none"/><rect id="bottomright" x="24" y="24" width="12" height="12" fill="none"/><rect id="hint-left-margin" width="2" height="1" fill="none"/><rect id="hint-right-margin" width="2" height="1" fill="none"/><rect id="hint-top-margin" width="1" height="2" fill="none"/><rect id="hint-bottom-margin" width="1" height="2" fill="none"/>
+</svg>

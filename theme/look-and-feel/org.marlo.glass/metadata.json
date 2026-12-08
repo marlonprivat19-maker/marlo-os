@@ -1,0 +1,11 @@
+{
+  "KPackageStructure": "Plasma/LookAndFeel",
+  "KPlugin": {
+    "Id": "org.marlo.glass",
+    "Name": "MARLO Glass",
+    "Description": "Aero-inspired glass look and feel for MARLO OS",
+    "Authors": [{ "Name": "MARLO OS" }],
+    "Version": "0.1",
+    "License": "GPL-3.0+"
+  }
+}

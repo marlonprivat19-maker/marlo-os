@@ -1,0 +1,12 @@
+[Unit]
+Description=MARLO OS live session setup
+ConditionKernelCommandLine=boot=live
+Before=display-manager.service
+After=live-config.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/lib/marlo/live-setup.sh
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,15 @@
+{
+  "KPackageStructure": "Plasma/Applet",
+  "KPlugin": {
+    "Id": "org.marlo.startmenu",
+    "Name": "MARLO Start Menu",
+    "Description": "Glass start menu with search, pinned apps, profile and power options",
+    "Icon": "start-here",
+    "Authors": [{ "Name": "MARLO OS" }],
+    "Version": "0.1",
+    "License": "GPL-3.0+",
+    "Category": "Application Launchers"
+  },
+  "X-Plasma-API": "declarativeappletscript",
+  "X-Plasma-MainScript": "ui/main.qml"
+}

@@ -1,0 +1,69 @@
+# --- desktop core ---
+kde-plasma-desktop
+plasma-workspace
+kwin-x11
+sddm
+sddm-theme-breeze
+breeze
+breeze-icon-theme
+kscreen
+plasma-nm
+plasma-pa
+powerdevil
+plasma-discover
+packagekit
+xdg-user-dirs
+# --- X11, graphics, firmware (works without a good GPU: Mesa software rendering) ---
+xorg
+xserver-xorg-input-libinput
+xserver-xorg-video-all
+libgl1-mesa-dri
+mesa-utils
+mesa-vulkan-drivers
+firmware-amd-graphics
+firmware-linux-free
+firmware-linux-nonfree
+firmware-realtek
+firmware-atheros
+firmware-iwlwifi
+firmware-misc-nonfree
+# --- audio and network ---
+pipewire
+pipewire-pulse
+wireplumber
+pulseaudio-utils
+network-manager
+# --- essential apps ---
+dolphin
+konsole
+kate
+ark
+spectacle
+plasma-systemmonitor
+firefox-esr
+fonts-inter
+fonts-hack
+fonts-noto-core
+# --- MARLO runtime ---
+python3
+python3-pyqt5
+python3-pyqt5.qtquick
+qml-module-qtquick2
+qml-module-qtquick-controls2
+qml-module-qtquick-layouts
+qml-module-qtquick-window2
+qdbus-qt5
+qt5-style-kvantum
+# --- live system and installer ---
+live-boot
+live-config
+live-config-systemd
+sudo
+calamares
+calamares-settings-debian
+grub-pc-bin
+grub-efi-amd64-bin
+grub-efi-amd64-signed
+shim-signed
+os-prober
+cryptsetup

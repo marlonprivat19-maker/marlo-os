@@ -1,0 +1,15 @@
+{
+  "KPackageStructure": "Plasma/Theme",
+  "KPlugin": {
+    "Id": "marlo-glass",
+    "Name": "MARLO Glass",
+    "Description": "MARLO OS glass look",
+    "Authors": [
+      {
+        "Name": "MARLO OS"
+      }
+    ],
+    "Version": "0.2",
+    "License": "GPL-3.0+"
+  }
+}

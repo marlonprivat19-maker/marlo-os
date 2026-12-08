@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=MARLO Settings
+GenericName=System Settings
+Comment=Personalization, display, network, sound and system information
+Exec=marlo-settings
+Icon=preferences-system
+Categories=Settings;System;Qt;
+Keywords=settings;theme;wallpaper;display;network;sound;
